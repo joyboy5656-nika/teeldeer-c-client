@@ -41,10 +41,10 @@ The client reads `linux/<command>.md` from an absolute path baked into the binar
 snprintf(file, sizeof(file), "/home/USERNAME/Projects/teeldeer-c-client/linux/%s.md", argv[1]);
 ```
 
-So if your repo lives at `/home/alice/Projects/teeldeer-c-client`, the line becomes:
+So if your repo lives at `/home/your-user-name/Projects/teeldeer-c-client`, the line becomes:
 
 ```c
-snprintf(file, sizeof(file), "/home/alice/Projects/teeldeer-c-client/linux/%s.md", argv[1]);
+snprintf(file, sizeof(file), "/home/your-user-name/Projects/teeldeer-c-client/linux/%s.md", argv[1]);
 ```
 
 Then compile:
