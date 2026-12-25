@@ -131,7 +131,7 @@ int main(int argc, char *argv[])
         return 1;
     }
     char file[PATH_MAX];
-    snprintf(file, sizeof(file), "/home/jayanthan/Projects/teeldeer-c-client/linux/%s.md", argv[1]);
+    snprintf(file, sizeof(file), "/home/USERNAME/Projects/teeldeer-c-client/linux/%s.md", argv[1]);
     FILE *fp = fopen(file, "r");
     if (!fp)
     {
