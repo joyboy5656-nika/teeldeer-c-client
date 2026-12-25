@@ -22,7 +22,7 @@ Read this before you use it:
 - It's simple enough that you can (and should) tweak it for your setup. I'm an amateur, and nothing here is complex
 - It's still **much faster than the Python client**
 - I'm only using this until the Rust client lands in Fedora 45
-- The code assumes tldr pages live in `linux/<command>.md` relative to your working directory — see [Installation](#installation) below
+- The code assumes tldr pages live in `linux/<command>.md` — see [Installation](#installation) below
 
 ## Installation
 
@@ -35,6 +35,20 @@ cd teeldeer-c-client
 
 ### 2. Compile
 
+The client reads `linux/<command>.md` from an absolute path baked into the binary. **Before compiling**, open `main.c` and replace `USERNAME` in this line with your actual username:
+
+```c
+snprintf(file, sizeof(file), "/home/USERNAME/Projects/teeldeer-c-client/linux/%s.md", argv[1]);
+```
+
+So if your repo lives at `/home/alice/Projects/teeldeer-c-client`, the line becomes:
+
+```c
+snprintf(file, sizeof(file), "/home/alice/Projects/teeldeer-c-client/linux/%s.md", argv[1]);
+```
+
+Then compile:
+
 ```bash
 gcc -O2 -Wall -Wextra -o tldr main.c
 ```
@@ -43,28 +57,9 @@ That's it. You now have a `tldr` binary in the repo directory.
 
 > **Tip:** `-O2` matters here — it's what makes it fast.
 
-### 3. Get the tldr pages
+### 3. Make it available everywhere
 
-The client reads `linux/<command>.md` relative to the current working directory. So you need the tldr pages checked out somewhere:
-
-```bash
-git clone https://github.com/tldr-pages/tldr.git
-```
-
-You should end up with a directory layout like this:
-
-```
-tldr/
-└── linux/
-    ├── ls.md
-    ├── grep.md
-    ├── tar.md
-    └── ...
-```
-
-### 4. Make it available everywhere
-
-You have three options.
+You have two options.
 
 **Option A — Alias (simplest):**
 
@@ -80,21 +75,7 @@ alias tldr='/path/to/teeldeer-c-client/tldr'
 sudo cp tldr /usr/local/bin/tldr
 ```
 
-**Option C — Wrapper script that `cd`s into the pages directory:**
-
-If you don't want to `cd` into the tldr repo every time, drop this in `/usr/local/bin/tldr`:
-
-```bash
-#!/bin/sh
-cd /path/to/tldr || exit 1
-exec /path/to/teeldeer-c-client/tldr "$@"
-```
-
-```bash
-chmod +x /usr/local/bin/tldr
-```
-
-### 5. Reload your shell
+### 4. Reload your shell
 
 ```bash
 source ~/.bashrc
@@ -118,7 +99,7 @@ tldr curl
 If a page doesn't exist, you'll get:
 
 ```
-cannot open linux/<command>.md
+cannot open /home/<you>/Projects/teeldeer-c-client/linux/<command>.md
 ```
 
 ## How the coloring works
@@ -153,6 +134,11 @@ Renders with `# tar` in bold cyan, the description in bold, `tar xf` in green, a
 ```
 teeldeer-c-client/
 ├── main.c        # the entire client
+├── linux/        # tldr pages (already present)
+│   ├── ls.md
+│   ├── grep.md
+│   ├── tar.md
+│   └── ...
 └── README.md
 ```
 
@@ -161,6 +147,7 @@ teeldeer-c-client/
 - Only reads `linux/<command>.md` — no support for `common/` pages or other platforms
 - No fuzzy search, no page listing, no `--update` — it renders one page and exits
 - Markdown support is limited to the tldr subset described above
+- The path to the `linux/` folder is hardcoded at compile time — you must edit `main.c` and recompile if you move the repo
 
 ## Credits
 
