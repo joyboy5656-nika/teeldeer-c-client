@@ -19,10 +19,10 @@ Read this before you use it:
 
 - **Linux only**, and specifically targeted at **Debian and Red Hat family** distros
 - I wrote this with **only my own system in mind** — I don't recommend using it as-is
-- It's simple enough that you can (and should) tweak it for your setup. I'm an amateur, and nothing here is complex
+- It's simple enough that you can (and should) tweak it for your setup. I myself an amateur, and nothing here is complex
 - It's still **much faster than the Python client**
 - I'm only using this until the Rust client lands in Fedora 45
-- The code assumes tldr pages live in `linux/<command>.md` — see [Installation](#installation) below
+- The code assumes tldr pages live in `linux/<command>.md` or `common/<command>.md` — see [Installation](#installation) below
 
 ## Installation
 
@@ -35,7 +35,7 @@ cd teeldeer-c-client
 
 ### 2. Compile
 
-The client reads `linux/<command>.md` from an absolute path baked into the binary. **Before compiling**, open `main.c` and replace `USERNAME` in this line with your actual username:
+The client reads `linux/<command>.md`or `common/<command>.md` from an absolute path baked into the binary. **Before compiling**, open `main.c` and replace `USERNAME` in this line with your actual username:
 
 ```c
 snprintf(file, sizeof(file), "/home/USERNAME/Projects/teeldeer-c-client/linux/%s.md", argv[1]);
@@ -99,7 +99,7 @@ tldr curl
 If a page doesn't exist, you'll get:
 
 ```
-cannot open /home/<you>/Projects/teeldeer-c-client/linux/<command>.md
+command not found
 ```
 
 ## How the coloring works
@@ -139,12 +139,13 @@ teeldeer-c-client/
 │   ├── grep.md
 │   ├── tar.md
 │   └── ...
+|__ common/
+|   |__some more commands.md 
 └── README.md
 ```
 
 ## Known limitations
 
-- Only reads `linux/<command>.md` — no support for `common/` pages or other platforms
 - No fuzzy search, no page listing, no `--update` — it renders one page and exits
 - Markdown support is limited to the tldr subset described above
 - The path to the `linux/` folder is hardcoded at compile time — you must edit `main.c` and recompile if you move the repo
